@@ -1,0 +1,25 @@
+topics:
+  - slug: concepts
+    title: Concepts
+    description: Core vocabulary and mental models for this codebase
+    parents: []
+  - slug: architecture
+    title: Architecture
+    description: System components, flows, and design decisions
+    parents: []
+  - slug: search
+    title: Search
+    description: Filename and content search functionality
+    parents: [architecture]
+  - slug: packaging
+    title: Packaging
+    description: Build, distribution, and deployment
+    parents: [architecture]
+  - slug: config
+    title: Configuration
+    description: Persisted user settings such as search folders
+    parents: [architecture]
+  - slug: export
+    title: Export
+    description: Writing search results to CSV or text files
+    parents: [architecture]
