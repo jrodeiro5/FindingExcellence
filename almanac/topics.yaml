@@ -23,3 +23,7 @@ topics:
     title: Export
     description: Writing search results to CSV or text files
     parents: [architecture]
+  - slug: ui
+    title: UI
+    description: Tkinter widgets, keyboard shortcuts, and window behavior
+    parents: [architecture]

@@ -45,7 +45,7 @@ The Export button in `ResultsPanel` calls a callback that resolves to
 rows via `results_tree.item(id, "values")` and calls
 `ExportManager.export_filename_results()` [@results-panel-py] [@main-window-py].
 Content results export through `ExcelFinderApp._export_content_results()` and
-`ExportManager.export_content_results()`, triggered after a content search
+`ExportManager.export_content_results()`, triggered after a content search as part of the [search flow](search-flow)
 [@main-window-py]. Both methods return `True` on success and show a message box
 with the destination path; on failure they log the error and show an error box
 [@export-module] [@main-window-py].

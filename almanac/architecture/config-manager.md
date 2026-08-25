@@ -11,7 +11,7 @@ sources:
 
 The Config Manager persists user search settings between sessions as a single
 JSON file. It is a generic key-value store used by `SearchPanel` to remember
-which folders to search and restored on the next run.
+which folders to search and restored on the next run, part of the [search flow](search-flow).
 
 The `ConfigManager` class in `core/config_manager.py` holds a plain dict in
 `self.config` and serializes it to `finding_excellence_config.json`
