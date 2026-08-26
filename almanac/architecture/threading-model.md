@@ -1,0 +1,86 @@
+---
+title: Threading Model
+topics: [architecture, search]
+sources:
+  - {id: main-py, type: file, path: main.py}
+  - {id: file-search-py, type: file, path: core/file_search.py}
+  - {id: content-search-py, type: file, path: core/content_search.py}
+  - {id: main-window-py, type: file, path: ui/main_window.py}
+---
+
+# Threading Model
+
+FindingExcellence uses a **queue + polling pattern** to keep the Tkinter main
+thread responsive while long-running searches execute in background threads [@main-py].
+Tkinter is not thread-safe, so no Tkinter calls occur outside the main thread.
+
+## Filename Search: Queue + Polling
+
+The `ExcelFinderApp` maintains a `threading.Event` (`cancel_event`) shared with
+both search engines, and a `queue.Queue` for status messages from the filename
+search thread.
+
+The filename search runs in a daemon thread [@file-search-py]:
+
+```
+background thread                          main thread
+─────────────                              ───────────
+FileSearch.search_by_filename(...)
+  status_callback(msg)
+    → queue.put(msg)
+                                       while not complete:
+                                         poll queue
+                                         update status_var
+                                         root.after(100, poll)
+```
+
+The main thread calls `root.after(100, self._poll_filename_search_complete)`
+recursively, draining the queue and checking `_filename_search_complete`. When
+the search finishes, it calls `_update_results_and_finalize_filename_search()`
+to populate the Treeview and show the content search panel [@main-window-py].
+
+No Tkinter widgets are touched from the background thread. Status updates go
+through the queue, and the final result assignment uses plain instance variables
+(no Tkinter calls).
+
+## Content Search: ThreadPoolExecutor
+
+The content search uses `concurrent.futures.ThreadPoolExecutor` with a dynamic
+worker count (`os.cpu_count() // 2`). The main thread submits all file search
+tasks, then iterates over `as_completed(futures, timeout=1)` to collect results [@content-search-py].
+
+Progress is reported via a callback that schedules Tkinter updates on the main
+thread using `root.after(0, ...)`. This defers the widget update to the next
+event loop iteration, avoiding cross-thread Tkinter calls.
+
+The executor is lazily created (not in `__init__`) and explicitly shut down in
+`ContentSearch.shutdown()` with `cancel_futures=True` on Python 3.9+.
+
+## Cancellation
+
+Both search phases respect a single `cancel_event`:
+
+- **Filename search**: the background thread checks `cancel_event.is_set()`
+  periodically during directory walking. The polling loop checks the flag and
+  breaks early.
+- **Content search**: the thread checks the flag before processing each file.
+  The executor's `shutdown(cancel_futures=True)` cancels pending futures.
+
+The UI reflects cancellation by showing how many files were processed before
+stopping, rather than silently discarding partial results.
+
+## Thread Safety
+
+See also: [Search Flow](search-flow), [UI Layer](ui-layer), [Threading Pattern](../decisions/threading-pattern).
+
+The application avoids shared mutable state between threads except for:
+
+- `cancel_event` — a `threading.Event`, inherently thread-safe
+- `_status_queue` — a `queue.Queue`, thread-safe by design
+- `_filename_search_complete` — set only from the background thread after the
+  search finishes; read only from the main thread during polling
+- `_filename_search_results` and `_filename_search_error` — set only from the
+  background thread; read only from the main thread after completion
+
+No locks are needed because the ownership model is clear: the background
+thread writes, the main thread reads.

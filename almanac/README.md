@@ -47,7 +47,7 @@ New agents should read the pages in this order:
 ## What This Wiki Covers
 
 - **Decisions**: Why the application uses a queue + polling pattern instead of
-  callbacks or async/await.
+  callbacks or async/await ([Threading Pattern](decisions/threading-pattern)).
 - **Flows**: The two-phase search workflow from user input to displayed results.
 - **Invariants**: No Tkinter calls outside the main thread.
 - **Gotchas**: PyInstaller's "module loaded twice" error, cross-thread Tkinter
