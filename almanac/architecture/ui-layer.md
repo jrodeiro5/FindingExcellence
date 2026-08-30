@@ -14,7 +14,7 @@ sources:
 # UI Layer
 
 The UI layer is composed of Tkinter widgets built with `ttkbootstrap` for
-modern theming. The application window is 950x750 pixels (expandable) with a
+modern theming. The application window is 950x700 pixels (expandable) with a
 "flatly" theme (applied in `main.py`) [@main-py].
 
 ## Component Hierarchy
