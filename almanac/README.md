@@ -44,6 +44,10 @@ New agents should read the pages in this order:
 7. **[Export Manager](architecture/export-manager)** — how search results are
    exported to CSV or text files.
 
+8. **[Logging](architecture/logging)** — where the application writes its log
+   file (`finding_excellence.log`) and the working-directory gotcha that makes
+   the log location depend on where the program is launched from.
+
 ## What This Wiki Covers
 
 - **Decisions**: Why the application uses a queue + polling pattern instead of
@@ -51,4 +55,5 @@ New agents should read the pages in this order:
 - **Flows**: The two-phase search workflow from user input to displayed results.
 - **Invariants**: No Tkinter calls outside the main thread.
 - **Gotchas**: PyInstaller's "module loaded twice" error, cross-thread Tkinter
-  safety, and the Excel file format fallback chain.
+  safety, the Excel file format fallback chain, and log/config files written to
+  the working directory.

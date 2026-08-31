@@ -31,3 +31,7 @@ topics:
     title: UI
     description: Tkinter widgets, keyboard shortcuts, and window behavior
     parents: [architecture]
+  - slug: logging
+    title: Logging
+    description: Application logging to a file and console, including the working-directory log path
+    parents: [architecture]

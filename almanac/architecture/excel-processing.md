@@ -14,20 +14,23 @@ supports `.xls`, `.xlsx`, `.xlsm`, and `.csv` formats [@excel-processor-py].
 
 ## Strategy Selection
 
-`ExcelProcessor.diagnose_excel_file()` attempts reading in this order:
+`ExcelProcessor.diagnose_excel_file()` first reads the file extension, then
+chooses a strategy branch from it [@excel-processor-py]:
 
-1. **Direct openpyxl `read_only=True`** — fastest, uses up to 50x less memory
-   for large files. Used for `.xlsx` and `.xlsm` files.
-2. **Pandas with openpyxl engine** — fallback for problematic files that
-   openpyxl's read_only mode cannot handle.
-3. **Pandas with xlrd engine** — used for legacy `.xls` files (requires the
-   `xlrd` package).
-4. **Text-based fallback** — last resort for corrupted Excel files. Reads the
-   file as UTF-8 text and wraps it in a `SimpleTextWrapper` that mimics the
-   Excel workbook interface.
+- **`.xls` files** skip the openpyxl steps and read directly with pandas' xlrd
+  engine. If the `xlrd` package is not installed, diagnosis returns an error
+  instead of falling through.
+- **`.xlsx` and `.xlsm` files** try strategies in order:
+  1. Direct openpyxl `read_only=True` — fastest, uses up to 50x less memory for
+     large files.
+  2. Pandas with the openpyxl engine — fallback when openpyxl's `read_only`
+     mode fails.
+  3. Text-based fallback — last resort for corrupted files. Reads the file as
+     UTF-8 text and wraps it in a `SimpleTextWrapper` that mimics the Excel
+     workbook interface.
 
 Each strategy logs its attempt and error, allowing diagnostics to trace which
-strategy succeeded or failed.
+branch succeeded or failed.
 
 ## Content Search
 
