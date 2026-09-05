@@ -107,9 +107,10 @@ Registered in `ExcelFinderApp._setup_keyboard_shortcuts()` [@keyboard-shortcuts-
 | Ctrl+L | Focus quick filter |
 | F1 | Show keyboard shortcuts help |
 
-A `KeyboardShortcutsManager` class exists in `ui/keyboard_shortcuts.py` but is
-not currently used (imported with a comment "Keyboard shortcuts temporarily
-disabled"). The shortcuts are registered directly in `ExcelFinderApp`.
+A `KeyboardShortcutsManager` class exists in `ui/keyboard_shortcuts.py` with the
+same bindings, but it is never imported or instantiated in `main_window.py`, so
+those bindings are dead code. The shortcuts are registered directly in
+`ExcelFinderApp._setup_keyboard_shortcuts()`.
 
 ## Window Close Behavior
 
