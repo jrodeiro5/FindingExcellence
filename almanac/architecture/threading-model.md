@@ -11,14 +11,19 @@ sources:
 # Threading Model
 
 FindingExcellence uses a **queue + polling pattern** to keep the Tkinter main
-thread responsive while long-running searches execute in background threads [@main-py].
-Tkinter is not thread-safe, so no Tkinter calls occur outside the main thread.
+thread responsive while long-running searches execute in background threads
+[@main-window-py]. The pattern lives in `ExcelFinderApp` (`ui/main_window.py`):
+it creates a `threading.Event` (`cancel_event`) and a `queue.Queue`, and polls
+with `root.after(100, ...)`. `main.py` is a thin entry point that constructs the
+app and runs `root.mainloop()` [@main-py] -- it contains none of the threading
+logic. Tkinter is not thread-safe, so no Tkinter calls occur outside the main
+thread.
 
 ## Filename Search: Queue + Polling
 
 The `ExcelFinderApp` maintains a `threading.Event` (`cancel_event`) shared with
-both search engines, and a `queue.Queue` for status messages from the filename
-search thread.
+both search engines, and a `queue.Queue` (`_status_queue`) for status messages
+from the filename search thread [@main-window-py].
 
 The filename search runs in a daemon thread [@file-search-py]:
 
