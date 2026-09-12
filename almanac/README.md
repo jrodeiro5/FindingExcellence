@@ -1,6 +1,6 @@
 ---
 title: FindingExcellence
-topics: [concepts]
+topics: [architecture]
 sources:
   - {id: repo-readme, type: file, path: README.md}
   - {id: main-py, type: file, path: main.py}

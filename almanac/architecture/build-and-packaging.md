@@ -31,6 +31,8 @@ dev.bat
 This is the primary development workflow [@dev-bat]. The venv is created at
 `<project_root>/venv`.
 
+**Build note:** `build_resources/` is absent from the repository. `dev.bat` and `install_executable.bat` reference `build_resources\requirements.txt` (and `build_resources\build.bat`), so both scripts currently fail; the working build path is `build_dist.bat` and the GitHub Actions workflow (`.github/workflows/build.yml`), which install from root `requirements.txt`.
+
 ### Distribution Build (`build_dist.bat`)
 
 Creates an isolated build venv, installs dependencies, and runs PyInstaller [@build-dist-bat]:
