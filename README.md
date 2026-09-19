@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/logo.svg" alt="FindingExcellence" height="96"></p>
-
 # FindingExcellence
 
 A powerful tool for finding and searching content within Excel files in your Desktop and Downloads folders.
