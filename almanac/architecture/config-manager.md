@@ -55,8 +55,8 @@ which can make saved settings appear to disappear between runs.
 ## Error Handling
 
 `_load_config()` catches every exception and returns an empty dict, so a
-corrupted or unreadable config file is silently ignored and the app behaves as
-on first run; it never surfaces an error to the user [@config-module].
+corrupted or unreadable config file is logged but never surfaced to the user, and the app
+behaves as on first run [@config-module].
 `save_config()` returns `False` on a write failure, but `_shutdown_app()` ignores
 the return value, so a failed save is also silent [@config-module] [@main-window-py].
 
