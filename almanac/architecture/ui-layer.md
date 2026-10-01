@@ -50,14 +50,14 @@ The main application class (`ExcelFinderApp`) coordinates all UI components [@ma
 - Maintains `filename_search_active` and `content_search_active` flags
 - Handles window close with confirmation if a search is running
 - Dispatches search operations to background threads
-- Finalizes results and updates UI state
+- Finalizes results, updates UI state, and wires result export through the [export manager](export-manager)
 
 ## SearchPanel
 
 Collects search criteria [@search-panel-py]:
 
 - **Folder selection**: Listbox with add/remove/reset buttons. Persists
-  search paths to config JSON. Defaults to Desktop and Downloads.
+  search paths to [config manager](config-manager) JSON. Defaults to Desktop and Downloads.
 - **Filename keywords**: Comma-separated input field
 - **Date range**: Start/end date entries with calendar dialogs
   (`CalendarDialog` from `tkcalendar`)
