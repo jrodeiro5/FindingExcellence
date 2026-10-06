@@ -14,10 +14,12 @@ sources:
 # UI Layer
 
 The UI layer is composed of Tkinter widgets built with `ttkbootstrap` for
-modern theming. The application window is 950x700 pixels with manual
-resizing enabled, with a "flatly" theme (applied in `main.py`)
-[@main-py] [@main-window-py]. `main.py` centers the window on screen using
-its measured dimensions.
+modern theming. The application window is created at 950x700 in `main.py` and
+set to 950x750 in `ExcelFinderApp.__init__` (`ui/main_window.py`), with manual
+resizing enabled and a "flatly" theme applied in `main.py` [@main-py]
+[@main-window-py]. The window grows to 950x800 once filename results are
+displayed. `main.py` centers the window on screen using its measured
+dimensions.
 
 ## Component Hierarchy
 
@@ -44,20 +46,23 @@ ExcelFinderApp (main_window.py)
 
 ## ExcelFinderApp
 
-The main application class (`ExcelFinderApp`) coordinates all UI components [@main-window-py]:
+The main application class (`ExcelFinderApp`) coordinates all UI components
+[@main-window-py]:
 
 - Manages the `cancel_event` shared with search engines
 - Maintains `filename_search_active` and `content_search_active` flags
 - Handles window close with confirmation if a search is running
 - Dispatches search operations to background threads
-- Finalizes results, updates UI state, and wires result export through the [export manager](export-manager)
+- Finalizes results, updates UI state, and wires result export through the
+  [export manager](export-manager)
 
 ## SearchPanel
 
 Collects search criteria [@search-panel-py]:
 
 - **Folder selection**: Listbox with add/remove/reset buttons. Persists
-  search paths to [config manager](config-manager) JSON. Defaults to Desktop and Downloads.
+  search paths to [config manager](config-manager) JSON. Defaults to Desktop
+  and Downloads.
 - **Filename keywords**: Comma-separated input field
 - **Date range**: Start/end date entries with calendar dialogs
   (`CalendarDialog` from `tkcalendar`)
