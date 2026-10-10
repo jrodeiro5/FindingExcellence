@@ -59,7 +59,7 @@ thread using `root.after(0, ...)`. This defers the widget update to the next
 event loop iteration, avoiding cross-thread Tkinter calls.
 
 The executor is lazily created (not in `__init__`) and explicitly shut down in
-`ContentSearch.shutdown()` with `cancel_futures=True` on Python 3.9+.
+`ContentSearch.shutdown()`, which detects via signature inspection whether `cancel_futures` is supported and falls back to a plain `shutdown(wait=False)` otherwise.
 
 ## Cancellation
 
