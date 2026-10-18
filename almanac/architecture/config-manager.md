@@ -52,6 +52,8 @@ build writes to the install directory. The persisted search folders therefore
 depend on where the program is launched from, not on where it is installed,
 which can make saved settings appear to disappear between runs.
 
+This is the same class of working-directory gotcha as the [logging file location](logging).
+
 ## Error Handling
 
 `_load_config()` catches every exception and returns an empty dict, so a
