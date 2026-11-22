@@ -48,6 +48,10 @@ New agents should read the pages in this order:
    file (`finding_excellence.log`) and the working-directory gotcha that makes
    the log location depend on where the program is launched from.
 
+9. **[Threading Pattern](decisions/threading-pattern)** — the decision behind
+   the queue + polling pattern: why the application does not use callbacks or
+   async/await, and the constraints future work must preserve.
+
 ## What This Wiki Covers
 
 - **Decisions**: Why the application uses a queue + polling pattern instead of

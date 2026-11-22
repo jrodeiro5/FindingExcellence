@@ -73,11 +73,7 @@ Results are displayed in a `ContentResultsDialog` with color-coded text tags.
 
 See also: [Threading Model](threading-model), [Excel Processing](excel-processing), [UI Layer](ui-layer).
 
-Both search phases support cancellation via a shared `threading.Event`:
-- `cancel_event.set()` signals cancellation
-- `FileSearch` checks `cancel_event.is_set()` periodically during directory walk
-- `ContentSearch` checks `cancel_event.is_set()` before processing each file and
-  cancels pending futures via `executor.shutdown(cancel_futures=True)`
-
-The UI updates status messages when cancellation occurs, showing how many files
-were processed before stopping.
+Both search phases respect a shared `threading.Event`; the mechanism lives in
+[Threading Model](threading-model). The UI reflects cancellation by showing how
+many files were processed before stopping, rather than silently discarding
+partial results.
