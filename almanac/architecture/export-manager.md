@@ -23,10 +23,12 @@ reached through the results panel's Export button.
 ## Filename Export
 
 `export_filename_results(results, filepath)` writes a CSV with the header
-`["File Name", "Full Path", "Modified Date"]` [@export-module]. It accepts
-either a list of raw tuples or treeview item ids: for tuples it writes them
-directly, and for item ids it extracts values via the item's `.values` attribute
-or `treeview.item(id, "values")` [@export-module].
+`["File Name", "Full Path", "Modified Date"]` [@export-module]. The only caller
+passes a list of raw tuples (values extracted from the treeview by
+`ExcelFinderApp._export_filename_results()`), which the method writes directly.
+The item-id branch is a defensive fallback: it reads `.values` from each id, or
+`results.item(id, "values")` when `results` looks like a treeview — a shape no
+caller passes today.
 
 ## Content Export
 

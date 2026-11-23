@@ -56,8 +56,12 @@ New agents should read the pages in this order:
 
 - **Decisions**: Why the application uses a queue + polling pattern instead of
   callbacks or async/await ([Threading Pattern](decisions/threading-pattern)).
-- **Flows**: The two-phase search workflow from user input to displayed results.
-- **Invariants**: No Tkinter calls outside the main thread.
+- **Flows**: The two-phase search workflow from user input to displayed results
+  ([Search Flow](architecture/search-flow)).
+- **Invariants**: No Tkinter calls outside the main thread
+  ([Threading Model](architecture/threading-model)).
 - **Gotchas**: PyInstaller's "module loaded twice" error, cross-thread Tkinter
   safety, the Excel file format fallback chain, and log/config files written to
-  the working directory.
+  the working directory
+  ([Build and Packaging](architecture/build-and-packaging),
+  [Logging](architecture/logging), [Config Manager](architecture/config-manager)).

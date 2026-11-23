@@ -15,12 +15,15 @@ directory, and icon load result through the returned logger.
 
 ## Log Output
 
-`setup_logging()` in `utils/logging_setup.py` configures a logger named
-`finding_excellence` that writes to two handlers [@logging-module]:
+`setup_logging()` in `utils/logging_setup.py` configures logging in two steps
+[@logging-module]:
 
-- A file handler writing to `finding_excellence.log` with a timestamped,
-  module-qualified format.
-- A console `StreamHandler` with a short level/message format.
+- `logging.basicConfig(filename=...)` attaches a file handler to the root
+  logger, writing `finding_excellence.log` with a timestamped, module-qualified
+  format.
+- A console `StreamHandler` with a short level/message format is attached to
+  the named `finding_excellence` logger, which propagates to the root logger,
+  so its messages reach both handlers.
 
 ## Log File Location Gotcha
 
@@ -32,7 +35,8 @@ depends on where the program is launched from, not where it is installed.
 
 ## Logging in Search
 
-Searches run in background threads and log through the shared
-`finding_excellence` logger, so the [Threading Model](threading-model)
-and the search engines rely on logging for diagnostics when a search fails or is
-cancelled.
+Searches run in background threads and log through the root logger
+(`logging.info(...)`), so the [Threading Model](threading-model) and the search
+engines rely on the same file handler for diagnostics when a search fails or is
+cancelled. The named `finding_excellence` logger is used only at startup in
+`main.py`; search code does not use it.

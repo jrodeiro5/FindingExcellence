@@ -51,7 +51,7 @@ through the queue, and the final result assignment uses plain instance variables
 ## Content Search: ThreadPoolExecutor
 
 The content search uses `concurrent.futures.ThreadPoolExecutor` with a dynamic
-worker count of `max(1, os.cpu_count() // 2)`. The `max(1, ...)` guard keeps at least one worker when `os.cpu_count()` is `1` or `None`. The main thread submits all file search
+worker count of `max(1, os.cpu_count() // 2)`. The `max(1, ...)` guard keeps at least one worker when `os.cpu_count()` returns `1`. The main thread submits all file search
 tasks, then iterates over `as_completed(futures, timeout=1)` to collect results [@content-search-py].
 
 Progress is reported via a callback that schedules Tkinter updates on the main

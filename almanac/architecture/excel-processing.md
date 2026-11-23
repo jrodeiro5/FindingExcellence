@@ -20,7 +20,7 @@ chooses a strategy branch from it [@excel-processor-py]:
 - **`.xls` files** skip the openpyxl steps and read directly with pandas' xlrd
   engine. If the `xlrd` package is not installed, diagnosis returns an error
   instead of falling through.
-- **`.xlsx` and `.xlsm` files** try strategies in order:
+- **`.xlsx`, `.xlsm`, and `.csv` files** try strategies in order:
   1. Direct openpyxl `read_only=True` — fastest, uses up to 50x less memory for
      large files.
   2. Pandas with the openpyxl engine — fallback when openpyxl's `read_only`
@@ -30,7 +30,9 @@ chooses a strategy branch from it [@excel-processor-py]:
      workbook interface.
 
 Each strategy logs its attempt and error, allowing diagnostics to trace which
-branch succeeded or failed.
+branch succeeded or failed. `.csv` files take this same branch and typically
+resolve via the text fallback, since neither openpyxl nor pandas-with-openpyxl
+reads them.
 
 ## Content Search
 

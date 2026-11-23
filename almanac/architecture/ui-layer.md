@@ -99,7 +99,7 @@ Controls content search on selected files [@content-search-panel-py]:
 
 ## Keyboard Shortcuts
 
-Registered in `ExcelFinderApp._setup_keyboard_shortcuts()` [@keyboard-shortcuts-py]:
+Registered in `ExcelFinderApp._setup_keyboard_shortcuts()` [@main-window-py]:
 
 | Shortcut | Action |
 |----------|--------|
@@ -114,8 +114,8 @@ Registered in `ExcelFinderApp._setup_keyboard_shortcuts()` [@keyboard-shortcuts-
 | F1 | Show keyboard shortcuts help |
 
 A `KeyboardShortcutsManager` class exists in `ui/keyboard_shortcuts.py` with the
-same bindings, but it is never imported or instantiated in `main_window.py`, so
-those bindings are dead code. The shortcuts are registered directly in
+same bindings [@keyboard-shortcuts-py], but it is never imported or instantiated
+in `main_window.py`, so those bindings are dead code. The shortcuts are registered directly in
 `ExcelFinderApp._setup_keyboard_shortcuts()`.
 
 ## Window Close Behavior
