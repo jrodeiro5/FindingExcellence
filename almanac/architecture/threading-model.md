@@ -51,8 +51,11 @@ through the queue, and the final result assignment uses plain instance variables
 ## Content Search: ThreadPoolExecutor
 
 The content search uses `concurrent.futures.ThreadPoolExecutor` with a dynamic
-worker count of `max(1, os.cpu_count() // 2)`. The `max(1, ...)` guard keeps at least one worker when `os.cpu_count()` returns `1`. The main thread submits all file search
-tasks, then iterates over `as_completed(futures, timeout=1)` to collect results [@content-search-py].
+worker count of `max(1, os.cpu_count() // 2)`. The `max(1, ...)` guard keeps
+at least one worker when `os.cpu_count()` returns `1`. The background thread
+(`ExcelFinderApp._run_content_search`) submits all file search tasks inside
+`ContentSearch.search_files_contents()` and iterates over
+`as_completed(futures, timeout=1)` to collect results [@content-search-py].
 
 Progress is reported via a callback that schedules Tkinter updates on the main
 thread using `root.after(0, ...)`. This defers the widget update to the next
@@ -66,8 +69,10 @@ The executor is lazily created (not in `__init__`) and explicitly shut down in
 Both search phases respect a single `cancel_event`:
 
 - **Filename search**: the background thread checks `cancel_event.is_set()`
-  periodically during directory walking. The polling loop checks the flag and
-  breaks early.
+  periodically during directory walking and breaks early. The polling loop does
+  not check the flag; it finalizes when the background thread sets the complete
+  flag, passing `cancel_event.is_set()` as the `cancelled` argument to the
+  finalize step.
 - **Content search**: the thread checks the flag before processing each file.
   The executor's `shutdown(cancel_futures=True)` cancels pending futures.
 

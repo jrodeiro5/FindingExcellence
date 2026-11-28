@@ -43,8 +43,9 @@ widgets.
   the directory walk [@file-search-py]. The main thread drains the queue with
   recursive `root.after(100, ...)` calls and populates the Treeview when done
   [@main-window-py].
-- Content search submits tasks to a `concurrent.futures.ThreadPoolExecutor` and
-  collects results with `as_completed(futures, timeout=1)`, scheduling widget
+- Content search runs in a background thread that submits tasks to a
+  `concurrent.futures.ThreadPoolExecutor` and collects results with
+  `as_completed(futures, timeout=1)`; its progress callback schedules widget
   updates on the main thread with `root.after(0, ...)` [@content-search-py].
 - A single shared `threading.Event` (`cancel_event`) provides cancellation. Both
   engines check `cancel_event.is_set()`, the filename search breaks its

@@ -43,9 +43,11 @@ dropped [@export-module].
 ## UI Wiring
 
 The Export button in `ResultsPanel` calls a callback that resolves to
-`ExcelFinderApp._export_filename_results()`, which extracts selected treeview
-rows via `results_tree.item(id, "values")` and calls
+`ExcelFinderApp._export_filename_results()`, which extracts the treeview rows
+via `results_tree.item(id, "values")` and calls
 `ExportManager.export_filename_results()` [@results-panel-py] [@main-window-py].
+Note that the callback receives every treeview row (`get_children()`), not only
+the selected ones, so the export contains all results regardless of selection.
 Content results export through `ExcelFinderApp._export_content_results()` and
 `ExportManager.export_content_results()`, triggered after a content search as part of the [search flow](search-flow)
 [@main-window-py]. Both methods return `True` on success and show a message box

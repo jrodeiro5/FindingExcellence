@@ -34,6 +34,7 @@ ExcelFinderApp (main_window.py)
 ├── ContentSearchPanel (content_search_panel.py)
 │   ├── Content keywords input
 │   ├── Case sensitivity checkbox
+│   ├── Refresh Selection button
 │   ├── Selection status label
 │   └── Search button (disabled until files selected)
 ├── ResultsPanel (results_panel.py)
@@ -79,7 +80,10 @@ Displays filename search results [@results-panel-py]:
 - **Context menu**: Right-click for Open File, Open Containing Folder,
   Copy File Path
 - **Double-click**: Opens file with system default application
-- **Quick filter**: Filters visible rows by text match
+- **Quick filter**: An entry labeled "Quick Filter:" is present, but it is not
+  wired to any filter handler (the code comments it "Quick filtering temporarily
+  simplified"); `_apply_quick_filter()` exists but is never called, so typing in
+  the entry does nothing. Ctrl+L still focuses the entry.
 - **Selection**: Multi-select with Select All/Deselect All buttons
 
 ## ContentSearchPanel
@@ -89,6 +93,8 @@ Controls content search on selected files [@content-search-panel-py]:
 - **Keywords input**: Comma-separated keywords for content matching
 - **Case sensitivity**: Checkbox to toggle case-sensitive search
 - **Selection status**: Shows count of selected files
+- **Refresh Selection**: Button that re-checks the current treeview selection
+  and force-enables the search button, with a confirmation message
 - **Search button**: Disabled until files are selected; triggers content search
 
 ## Dialogs
