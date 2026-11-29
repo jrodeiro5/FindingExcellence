@@ -17,8 +17,8 @@ The UI layer is composed of Tkinter widgets built with `ttkbootstrap` for
 modern theming. The application window is created at 950x700 in `main.py` and
 set to 950x750 in `ExcelFinderApp.__init__` (`ui/main_window.py`), with manual
 resizing enabled and a "flatly" theme applied in `main.py` [@main-py]
-[@main-window-py]. The window grows to 950x800 once filename results are
-displayed. `main.py` centers the window on screen using its measured
+[@main-window-py]. The window grows to 950x800 once filename results are displayed, but only
+if its current height is below 800. `main.py` centers the window on screen using its measured
 dimensions.
 
 ## Component Hierarchy

@@ -25,7 +25,7 @@ The `ExcelFinderApp` maintains a `threading.Event` (`cancel_event`) shared with
 both search engines, and a `queue.Queue` (`_status_queue`) for status messages
 from the filename search thread [@main-window-py].
 
-The filename search runs in a daemon thread [@file-search-py]:
+The filename search runs in a daemon thread created in `ExcelFinderApp._start_filename_search()` [@main-window-py]; the search itself is `FileSearch.search_by_filename()` [@file-search-py]:
 
 ```
 background thread                          main thread

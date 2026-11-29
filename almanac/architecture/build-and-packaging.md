@@ -22,14 +22,13 @@ installs dependencies, and packages the application with all required files.
 ### Development (`dev.bat`)
 
 Creates a virtual environment if needed, installs dependencies from
-`build_resources/requirements.txt`, and runs `main.py`:
+`build_resources/requirements.txt`, and runs `main.py` [@dev-bat]:
 
 ```bat
 dev.bat
 ```
 
-This is the primary development workflow [@dev-bat]. The venv is created at
-`<project_root>/venv`.
+The venv is created at `<project_root>/venv`.
 
 **Build note:** `build_resources/` is absent from the repository. `dev.bat` and `install_executable.bat` reference `build_resources\requirements.txt` (and `build_resources\build.bat`), so both scripts currently fail; the working build path is `build_dist.bat` and the GitHub Actions workflow (`.github/workflows/build.yml`), which install from root `requirements.txt`.
 
