@@ -29,9 +29,9 @@ directory, and icon load result through the returned logger.
 
 `LOG_FILE = "finding_excellence.log"` is a relative path, so the log is written
 to the current working directory rather than next to the code — the same class
-of gotcha as the [config file](config-manager). Under a one-file PyInstaller
-build the working directory is the launch directory, so where the log ends up
-depends on where the program is launched from, not where it is installed.
+of gotcha as the [config file](config-manager). PyInstaller does not change
+the working directory, so under a frozen build (one-file or one-dir) the log
+lands wherever the program is launched from, not where it is installed.
 
 ## Logging in Search
 

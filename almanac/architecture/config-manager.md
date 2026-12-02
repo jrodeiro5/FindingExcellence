@@ -46,11 +46,11 @@ Configuration is written in two places:
 
 `CONFIG_FILE = "finding_excellence_config.json"` is a relative path, so the file
 is created in the current working directory rather than next to the code
-[@config-module]. Under PyInstaller the working directory differs from the
-source tree: a one-file build extracts to a temporary folder, and a one-dir
-build writes to the install directory. The persisted search folders therefore
-depend on where the program is launched from, not on where it is installed,
-which can make saved settings appear to disappear between runs.
+[@config-module]. PyInstaller does not change the working directory, so under a
+frozen build (one-file or one-dir) the config file lands wherever the program
+is launched from — not next to the executable or the source tree. The persisted
+search folders therefore depend on the launch directory, which can make saved
+settings appear to disappear between runs from different folders.
 
 This is the same class of working-directory gotcha as the [logging file location](logging).
 
