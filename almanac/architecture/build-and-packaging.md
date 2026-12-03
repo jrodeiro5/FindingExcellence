@@ -59,8 +59,9 @@ The file `FindingExcellence.spec` defines the build [@spec-file]:
 - **Pathex**: Project root
 - **Binaries**: Collected from numpy and pandas via `collect_all()`
 - **Datas**: `resources/` folder (contains icons)
-- **Hidden imports**: `ttkbootstrap`, `PIL`, `openpyxl`, `xlrd`, `tkcalendar`,
-  `babel.numbers`, plus numpy and pandas hidden imports
+- **Hidden imports**: `ttkbootstrap` (plus `ttkbootstrap.themes` and
+  `ttkbootstrap.style`), `PIL` (plus `PIL.Image`), `openpyxl`, `xlrd`,
+  `tkcalendar`, `babel.numbers`, plus numpy and pandas hidden imports
 - **Output**: `FindingExcellence.exe` with embedded icon
 - **Options**: No console window (`console=False`), UPX compression enabled
 
@@ -98,7 +99,7 @@ From `requirements.txt` [@requirements-txt]:
 The icon is embedded by PyInstaller through the `icon=` field in
 `FindingExcellence.spec`, pointing at `resources/FindingExcellence_new_logo_1.ico`
 [@spec-file]. At runtime, `main.py` also loads the icon with
-`root.iconbitmap(...)`, resolving the path to `sys._MEIPASS` for a one-file
+`root.iconbitmap(...)`, resolving the path to `sys._MEIPASS` for a frozen
 PyInstaller build or the source directory otherwise, and skips loading if the
 `.ico` is missing [@main-py].
 

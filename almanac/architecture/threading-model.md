@@ -73,8 +73,10 @@ Both search phases respect a single `cancel_event`:
   not check the flag; it finalizes when the background thread sets the complete
   flag, passing `cancel_event.is_set()` as the `cancelled` argument to the
   finalize step.
-- **Content search**: the thread checks the flag before processing each file.
-  The executor's `shutdown(cancel_futures=True)` cancels pending futures.
+- **Content search**: the thread checks the flag before processing each file
+  (`_process_single_file` returns early) and the `as_completed` loop stops when
+  it is set. Executor cleanup is separate: `ContentSearch.shutdown()` cancels
+  pending futures and calls `shutdown(wait=False, cancel_futures=True)`.
 
 The UI reflects cancellation by showing how many files were processed before
 stopping, rather than silently discarding partial results.

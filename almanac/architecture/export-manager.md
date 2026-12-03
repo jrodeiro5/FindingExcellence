@@ -50,9 +50,9 @@ Note that the callback receives every treeview row (`get_children()`), not only
 the selected ones, so the export contains all results regardless of selection.
 Content results export through `ExcelFinderApp._export_content_results()` and
 `ExportManager.export_content_results()`, triggered after a content search as part of the [search flow](search-flow)
-[@main-window-py]. Both methods return `True` on success and show a message box
-with the destination path; on failure they log the error and show an error box
-[@export-module] [@main-window-py].
+[@main-window-py]. The `ExcelFinderApp` export methods show a message box with the destination
+path on success and an error box on failure; the `ExportManager` methods log
+the error and return `False` on failure [@export-module] [@main-window-py].
 
 ## Dependencies
 

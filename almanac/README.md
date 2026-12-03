@@ -4,6 +4,9 @@ topics: [architecture]
 sources:
   - {id: repo-readme, type: file, path: README.md}
   - {id: main-py, type: file, path: main.py}
+  - {id: excel-processor-py, type: file, path: core/excel_processor.py}
+  - {id: spec-file, type: file, path: FindingExcellence.spec}
+  - {id: github-actions-yml, type: file, path: .github/workflows/build.yml}
 ---
 
 # FindingExcellence
@@ -11,11 +14,11 @@ sources:
 FindingExcellence is a Windows desktop application that searches for Excel files
 on a computer and optionally scans their contents for keywords. It targets users
 who need to locate specific data across many `.xls`, `.xlsx`, `.xlsm`, or `.csv`
-files on their Desktop and Downloads folders [@repo-readme].
+files on their Desktop and Downloads folders [@repo-readme] [@excel-processor-py].
 
 The application is built with Python and Tkinter (via `ttkbootstrap` for theming)
-[@main-py], packaged as a standalone executable with PyInstaller, and
-distributed through GitHub Actions.
+[@main-py], packaged as a standalone executable with PyInstaller
+[@spec-file], and distributed through GitHub Actions [@github-actions-yml].
 
 ## Reading Order
 

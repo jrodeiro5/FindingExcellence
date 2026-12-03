@@ -48,9 +48,12 @@ widgets.
   `as_completed(futures, timeout=1)`; its progress callback schedules widget
   updates on the main thread with `root.after(0, ...)` [@content-search-py].
 - A single shared `threading.Event` (`cancel_event`) provides cancellation. Both
-  engines check `cancel_event.is_set()`, the filename search breaks its
-  directory walk, and content search cancels pending futures with
-  `shutdown(cancel_futures=True)` [@content-search-py].
+  engines check `cancel_event.is_set()`: the filename search breaks its
+  directory walk, and the content search's `_process_single_file` returns early
+  and the `as_completed` loop stops [@content-search-py]. Executor cleanup is a
+  separate path — `ContentSearch.shutdown()` cancels pending futures and calls
+  `shutdown(wait=False, cancel_futures=True)` (falling back to plain
+  `shutdown(wait=False)` when `cancel_futures` is unsupported) [@content-search-py].
 
 ## Why Not Callbacks or Async/Await
 
