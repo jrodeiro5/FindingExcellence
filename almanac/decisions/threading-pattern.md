@@ -5,7 +5,6 @@ sources:
   - {id: main-py, type: file, path: main.py}
   - {id: file-search-py, type: file, path: core/file_search.py}
   - {id: content-search-py, type: file, path: core/content_search.py}
-  - {id: main-window-py, type: file, path: ui/main_window.py}
 ---
 
 # Threading Pattern (Queue + Polling)
@@ -36,24 +35,12 @@ stay responsive (show progress, allow cancel) while these operations run
 
 Background threads perform the work and report through thread-safe primitives;
 the main thread polls the Tkinter event loop with `root.after(...)` and updates
-widgets.
-
-- Filename search runs in a background thread that pushes status strings to a
-  `queue.Queue` via a status callback and checks `cancel_event.is_set()` during
-  the directory walk [@file-search-py]. The main thread drains the queue with
-  recursive `root.after(100, ...)` calls and populates the Treeview when done
-  [@main-window-py].
-- Content search runs in a background thread that submits tasks to a
-  `concurrent.futures.ThreadPoolExecutor` and collects results with
-  `as_completed(futures, timeout=1)`; its progress callback schedules widget
-  updates on the main thread with `root.after(0, ...)` [@content-search-py].
-- A single shared `threading.Event` (`cancel_event`) provides cancellation. Both
-  engines check `cancel_event.is_set()`: the filename search breaks its
-  directory walk, and the content search's `_process_single_file` returns early
-  and the `as_completed` loop stops [@content-search-py]. Executor cleanup is a
-  separate path — `ContentSearch.shutdown()` cancels pending futures and calls
-  `shutdown(wait=False, cancel_futures=True)` (falling back to plain
-  `shutdown(wait=False)` when `cancel_futures` is unsupported) [@content-search-py].
+widgets. A single shared `threading.Event` (`cancel_event`) is checked by both
+engines so a running search can stop early [@file-search-py] [@content-search-py].
+Executor cleanup is a separate path — `ContentSearch.shutdown()` cancels pending
+futures and calls `shutdown(wait=False, cancel_futures=True)`, falling back to
+plain `shutdown(wait=False)` when `cancel_futures` is unsupported [@content-search-py].
+The full mechanics live in [Threading Model](../architecture/threading-model).
 
 ## Why Not Callbacks or Async/Await
 

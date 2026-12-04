@@ -78,8 +78,9 @@ Both search phases respect a single `cancel_event`:
   it is set. Executor cleanup is separate: `ContentSearch.shutdown()` cancels
   pending futures and calls `shutdown(wait=False, cancel_futures=True)`.
 
-The UI reflects cancellation by showing how many files were processed before
-stopping, rather than silently discarding partial results.
+The UI reflects cancellation in the status bar: the filename search reports how
+many files were found before stopping, and the content search reports that the
+partial results are shown rather than discarded.
 
 ## Thread Safety
 
