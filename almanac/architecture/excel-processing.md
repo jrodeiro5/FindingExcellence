@@ -66,8 +66,8 @@ waiting for an entire file to finish processing.
 
 ## Error Handling
 
-See also: [Search Flow](search-flow), [Threading Model](threading-model).
-
 If diagnosis fails, the result includes an `error` key with a descriptive
 message. If content search encounters an exception during processing, it
 logs the error and returns an error entry rather than crashing.
+
+See also: [Search Flow](search-flow), [Threading Model](threading-model).

@@ -126,8 +126,6 @@ in `main_window.py`, so those bindings are dead code. The shortcuts are register
 
 ## Window Close Behavior
 
-See also: [Search Flow](search-flow), [Threading Model](threading-model), [Excel Processing](excel-processing).
-
 When the user closes the window:
 
 1. If a search is active, a confirmation dialog appears
@@ -138,3 +136,5 @@ When the user closes the window:
 6. The window is destroyed
 
 This prevents data loss during active searches while allowing clean shutdown.
+
+See also: [Search Flow](search-flow), [Threading Model](threading-model), [Excel Processing](excel-processing).

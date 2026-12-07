@@ -84,8 +84,6 @@ partial results are shown rather than discarded.
 
 ## Thread Safety
 
-See also: [Search Flow](search-flow), [UI Layer](ui-layer), [Threading Pattern](../decisions/threading-pattern).
-
 The application avoids shared mutable state between threads except for:
 
 - `cancel_event` — a `threading.Event`, inherently thread-safe
@@ -97,3 +95,5 @@ The application avoids shared mutable state between threads except for:
 
 No locks are needed because the ownership model is clear: the background
 thread writes, the main thread reads.
+
+See also: [Search Flow](search-flow), [UI Layer](ui-layer), [Threading Pattern](../decisions/threading-pattern).

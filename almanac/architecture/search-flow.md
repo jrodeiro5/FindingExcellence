@@ -71,7 +71,7 @@ Results are displayed in a `ContentResultsDialog` with color-coded text tags.
 
 ## Cancellation
 
-See also: [Threading Model](threading-model), [Excel Processing](excel-processing), [UI Layer](ui-layer).
-
 Both search phases respect a shared `threading.Event`; the mechanism lives in
 [Threading Model](threading-model).
+
+See also: [Excel Processing](excel-processing), [UI Layer](ui-layer).
