@@ -14,9 +14,9 @@ sources:
 FindingExcellence is a Windows desktop application that searches for Excel files
 on a computer and optionally scans their contents for keywords. It targets users
 who need to locate specific data across many `.xls`, `.xlsx`, `.xlsm`, or `.csv`
-files on their Desktop and Downloads folders by default [@repo-readme]
-[@excel-processor-py]; the search folders are configurable and persist across
-sessions via the [config manager](architecture/config-manager).
+files [@excel-processor-py] on their Desktop and Downloads folders by default
+[@repo-readme]; the search folders are configurable and persist across sessions
+via the [config manager](architecture/config-manager).
 
 The application is built with Python and Tkinter (via `ttkbootstrap` for theming)
 [@main-py], packaged as a standalone executable with PyInstaller
