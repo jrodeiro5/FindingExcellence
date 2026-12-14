@@ -26,7 +26,7 @@ The manager stores a flat JSON object. The only key the application writes is
 scope on the next run [@search-panel-py].
 
 `SearchPanel._load_initial_paths()` reads `config.get("search_folders")` and
-falls back to the default Desktop and Downloads folders when the key is absent,
+falls back to the default Downloads and Desktop folders when the key is absent,
 which happens on first run or when no config file exists [@search-panel-py].
 `SearchPanel._save_paths_to_config()` writes the current folder list back with
 `config.set("search_folders", ...)` followed by `save_config()` after every add,

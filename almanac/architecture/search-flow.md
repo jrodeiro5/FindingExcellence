@@ -24,7 +24,7 @@ The flow is orchestrated by `ExcelFinderApp._start_filename_search()` and
 ## Phase 1: Filename Search
 
 The user provides:
-- Folder paths (default: Downloads and Desktop)
+- Folder paths (default: Downloads and Desktop) [@search-panel-py]
 - Filename keywords (comma-separated)
 - Optional date range (start/end)
 - Optional exclusion keywords
