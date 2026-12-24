@@ -1,0 +1,33 @@
+topics:
+  - slug: architecture
+    title: Architecture
+    description: System components, flows, and design decisions
+    parents: []
+  - slug: decisions
+    title: Decisions
+    description: Architecturally meaningful choices and the constraints they must preserve
+    parents: []
+  - slug: search
+    title: Search
+    description: Filename and content search functionality
+    parents: [architecture]
+  - slug: packaging
+    title: Packaging
+    description: Build, distribution, and deployment
+    parents: [architecture]
+  - slug: config
+    title: Configuration
+    description: Persisted user settings such as search folders
+    parents: [architecture]
+  - slug: export
+    title: Export
+    description: Writing search results to CSV or text files
+    parents: [architecture]
+  - slug: ui
+    title: UI
+    description: Tkinter widgets, keyboard shortcuts, and window behavior
+    parents: [architecture]
+  - slug: logging
+    title: Logging
+    description: Application logging to a file and console, including the working-directory log path
+    parents: [architecture]
