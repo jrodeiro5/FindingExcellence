@@ -15,10 +15,6 @@ A powerful tool for finding and searching content within Excel files in your Des
 - Support for .xls, .xlsx, and .xlsm files
 - Keyboard shortcuts for improved productivity
 
-## Screenshots
-
-*Note: Add screenshots of your application here for better user understanding*
-
 ## Installation Options
 
 ### Option 1: Using Virtual Environment (Recommended)
