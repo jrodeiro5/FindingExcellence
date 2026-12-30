@@ -83,20 +83,22 @@ try {
 
   // Native save dialogs cannot be driven, so call the command they lead to.
   const out = join(data, "out.csv");
-  const error = await browser.executeAsync((path, done) => {
-    window.__TAURI__.core
-      .invoke("export_matches", {
-        path,
-        results: [{ path: "x.xlsx", matches: [{ keyword: "k", sheet: "S", cell: "A1", value: "v" }], truncated: false, error: null }],
-      })
-      .then(() => done(null), (e) => done(String(e)));
-  }, out);
+  const error = await browser.execute(
+    (path) =>
+      window.__TAURI__.core
+        .invoke("export_matches", {
+          path,
+          results: [{ path: "x.xlsx", matches: [{ keyword: "k", sheet: "S", cell: "A1", value: "v" }], truncated: false, error: null }],
+        })
+        .then(() => null, String),
+    out,
+  );
   assert.equal(error, null);
   assert.ok(readFileSync(out, "utf8").includes("x.xlsx,k,S,A1,v"));
 
-  const refused = await browser.executeAsync((done) => {
-    window.__TAURI__.core.invoke("open_file", { path: "evil.sh" }).then(() => done("opened"), (e) => done(String(e)));
-  });
+  const refused = await browser.execute(() =>
+    window.__TAURI__.core.invoke("open_file", { path: "evil.sh" }).then(() => "opened", String),
+  );
   assert.equal(refused, "Not a spreadsheet file");
 
   // Folders survive a restart of the page.
