@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="FindingExcellence" height="130">
+<img src="assets/logo.png" alt="FindingExcellence" height="200">
 
 **Find spreadsheets by name. Search inside every cell.**
 
