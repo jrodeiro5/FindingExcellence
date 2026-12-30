@@ -15,7 +15,7 @@ copyFileSync(join(here, "fixtures/notes.csv"), join(data, "notes.csv"));
 const shots = join(here, "screenshots");
 mkdirSync(shots, { recursive: true });
 
-const args = windows ? ["--native-driver", join(process.env.EDGEWEBDRIVER, "msedgedriver.exe")] : [];
+const args = windows ? ["--native-driver", resolve("msedgedriver.exe")] : [];
 const driver = spawn(join(homedir(), ".cargo/bin/tauri-driver"), args, { stdio: "inherit" });
 await sleep(3000);
 
@@ -41,7 +41,9 @@ try {
       timeoutMsg: "status never showed " + part,
     });
 
-  await (await $("#folders li")).waitForExist();
+  // Default folders depend on the runner (headless Linux has none), so give them a moment.
+  await (await $("#add-folder")).waitForClickable();
+  await sleep(2000);
   while (await (await $("#folders li button")).isExisting()) await click("#folders li button");
   await type("#folder-path", data);
   await click("#add-folder");
