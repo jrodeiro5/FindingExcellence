@@ -2,3 +2,11 @@
 allowBuilds:
   edgedriver: false
   geckodriver: false
+
+# Transitive vulnerabilities under webdriverio@10.2.0 (latest) with no upstream bump yet.
+overrides:
+  css-what: ">=8.1.0"
+  domutils: ">=4.1.0"
+  glob: ">=15.0.5"
+  minimatch: ">=11.0.25"
+  parse5: ">=8.1.1"
