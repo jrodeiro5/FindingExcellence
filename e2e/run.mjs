@@ -32,7 +32,8 @@ try {
     },
   });
   const $ = (s) => browser.$(s);
-  const text = async (s) => (await $(s)).getText();
+  // textContent, not getText(): the WebDrivers report some of the fixed panels as empty.
+  const text = async (s) => browser.execute((el) => el.textContent, await $(s));
   const click = async (s) => (await $(s)).click();
   const type = async (s, v) => (await $(s)).setValue(v);
   const statusHas = (part) =>
