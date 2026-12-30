@@ -1,153 +1,64 @@
 # FindingExcellence
 
-A powerful tool for finding and searching content within Excel files in your Desktop and Downloads folders.
+Find spreadsheets by name, then search inside them. Windows, macOS and Linux, same app.
 
-![FindingExcellence_new_logo](resources/FindingExcellence_new_logo.png)
+![FindingExcellence](resources/FindingExcellence_new_logo.png)
 
 ## Features
 
-- Search for Excel files by filename in both Desktop and Downloads folders simultaneously
-- Search within Excel file contents for specific keywords
-- Case-sensitive and case-insensitive search options
-- Date range filtering for file modification times
-- Interactive and detailed search results
-- Export results to CSV or text files
-- Support for .xls, .xlsx, and .xlsm files
-- Keyboard shortcuts for improved productivity
+- Search `.xlsx`, `.xlsm`, `.xls` and `.csv` files in any folders (Downloads and Desktop by default)
+- Filter by filename keywords, excluded words and modification date
+- Search cell contents of the selected files (or all listed ones); results give sheet and cell address
+- Open a file, show it in its folder, copy its path
+- Export file lists and matches to CSV or text
+- Cancel long searches; files that cannot be read are reported, not skipped silently
 
-## Installation Options
+Each file lists at most 1000 matches, and the table draws the first 2000 files.
 
-### Option 1: Using Virtual Environment (Recommended)
+## Install
 
-1. **Quick Setup with Interactive Menu:**
-   ```
-   dev_menu.bat
-   ```
-   Select option 1 to create isolated environment with exact versions
+Download from [Releases](https://github.com/jrodeiro5/FindingExcellence/releases). The builds are not code-signed:
 
-2. **Manual Setup:**
-   ```
-   setup_venv.bat
-   ```
+- **Windows**: SmartScreen warns on first run. Choose *More info* → *Run anyway*.
+- **macOS**: after the first blocked launch, allow it in *System Settings* → *Privacy & Security*.
+- **Linux**: use the `.deb`, `.rpm` or `.AppImage`.
 
-3. **Run the application:**
-   ```
-   activate_venv.bat
-   python main.py
-   ```
+## Keyboard shortcuts
 
-### Option 2: Build Executable (End Users)
+`Ctrl` on Windows and Linux, `Cmd` or `Ctrl` on macOS.
 
-1. **Create executable with isolated environment:**
-   ```
-   build_with_venv.bat
-   ```
-2. Find the executable in the `dist` folder
-3. Double-click `FindingExcellence.exe` to run (no Python installation needed)
+| Keys | Action |
+|---|---|
+| Ctrl+Enter | Find files |
+| Esc | Cancel search, close results |
+| Ctrl+A / Ctrl+D | Select all / none |
+| Ctrl+O | Open selected file |
+| Ctrl+F | Show in folder |
+| Ctrl+E | Export file list |
+| Ctrl+L | Focus the filter |
+| F1 | Show shortcuts |
 
-### Option 3: Legacy Installation (Not Recommended)
+## Develop
 
-1. Ensure you have Python 3.6+ installed (the application has been tested with Python 3.13.3)
-2. Clone this repository or download the source code
-3. Install dependencies:
-   ```
-   pip install -r build_resources/requirements.txt
-   ```
-4. Run the application:
-   ```
-   python main.py
-   ```
+Needs Rust, Node 24, pnpm and the [Tauri system dependencies](https://tauri.app/start/prerequisites/).
 
-**⚠️ Note:** Option 3 may have version conflicts. Use Option 1 for stable development.
+```sh
+pnpm install
+pnpm tauri dev                       # run
+(cd src-tauri && cargo test)         # engine tests
+pnpm tauri build                     # installers in src-tauri/target/release/bundle
+```
 
-## How to Use
+UI tests (Linux and Windows only, WebDriver does not exist for the macOS WebView):
 
-1. **Search by Filename**:
-   - Enter search keywords to find Excel files
-   - Optionally add exclusion keywords to filter out unwanted results
-   - Set a date range if needed
-   - Click "Search for Excel Files" to start the search
+```sh
+cargo install tauri-driver --locked
+pnpm tauri build --debug --no-bundle
+node e2e/run.mjs
+```
 
-2. **View Results**:
-   - Results will be displayed in a table with file names, paths, and modified dates
-   - Click column headers to sort results
-   - Double-click any file to open it
-   - Right-click for additional options (open file, open containing folder, copy path)
-
-3. **Search File Contents**:
-   - After finding files, select ones you want to search within
-   - Enter content keywords in the "Content Search" section
-   - Choose whether to use case-sensitive search
-   - Click "Search Selected File Contents"
-   - View matches in the results dialog
-
-4. **Export Results**:
-   - Use the "Export Filename Results" button to save filename search results
-   - In the content results dialog, use the "Export Results" button to save content matches
-
-## Keyboard Shortcuts
-
-- Ctrl+Enter: Start search
-- Escape: Cancel current search
-- Ctrl+A: Select all results
-- Ctrl+D: Deselect all results
-- Ctrl+E: Export results
-- Ctrl+O: Open selected file
-- Ctrl+F: Open containing folder
-- Ctrl+L: Focus quick filter
-- F1: Show keyboard shortcuts help
-
-## Requirements
-
-### For Virtual Environment (Recommended)
-- Python 3.8+ (tested with Python 3.13.3)
-- Automatically installed in venv:
-  - pandas >= 2.3.2 (latest secure version)
-  - openpyxl >= 3.1.5
-  - tkcalendar >= 1.6.1
-  - xlrd >= 2.0.1
-  - pyinstaller >= 6.15.0
-
-### For Legacy Installation
-- Python 3.6+ (tested with Python 3.13.3)
-- pandas >= 1.5.0
-- openpyxl >= 3.0.0
-- tkcalendar >= 1.6.0
-- xlrd >= 2.0.0
-- pyinstaller >= 5.0.0 (for building the executable)
-
-**Note:** Virtual environment ensures exact versions and prevents conflicts.
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Application doesn't start**:
-   - Make sure all dependencies are installed
-   - Check the log file (finding_excellence.log) for error details
-
-2. **Search returns no results**:
-   - Verify that you have Excel files in the selected folders
-   - Try broader search terms or disable date filtering
-
-3. **Content search is slow**:
-   - Large Excel files take longer to search
-   - Select fewer files for content searching
-
-4. **Icons not showing in executable**:
-   - This is a known issue with some PyInstaller builds
-   - The application will still function correctly
-
-### Getting Help
-
-If you encounter any issues not covered here, please:
-1. Check the log file (finding_excellence.log) for detailed error information
-2. Open an issue on GitHub with the error details and steps to reproduce
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+Pushing a `v*` tag builds all platforms and creates a draft release.
 
 ## License
 
-This software is provided as-is without any warranty. Consider it licensed under the MIT License.
+MIT

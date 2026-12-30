@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>FindingExcellence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <form id="search-form">
+      <div class="scroll">
+        <h2 id="folders-title">Search in</h2>
+        <ul id="folders" aria-labelledby="folders-title"></ul>
+        <div class="row">
+          <button type="button" id="browse-folder">Add folder…</button>
+          <button type="button" id="reset-folders" class="quiet">Reset</button>
+        </div>
+        <div class="row">
+          <input id="folder-path" type="text" aria-label="Folder path" placeholder="or type a path" spellcheck="false">
+          <button type="button" id="add-folder">Add</button>
+        </div>
+
+        <h2>File filters</h2>
+        <label>Name contains <input id="name-keywords" type="text" placeholder="budget, invoice" spellcheck="false"></label>
+        <label>Exclude <input id="exclude" type="text" placeholder="old, backup" spellcheck="false"></label>
+        <div class="row dates">
+          <label>Modified from <input id="start-date" type="date"></label>
+          <label>to <input id="end-date" type="date"></label>
+        </div>
+        <label class="check"><input id="name-case" type="checkbox"> Match case in names</label>
+      </div>
+      <div class="actions">
+        <button type="submit" id="search" class="primary">Find files</button>
+        <button type="button" id="cancel" hidden>Cancel</button>
+      </div>
+    </form>
+  </aside>
+
+  <main>
+    <form id="content-form">
+      <input id="content-keywords" type="search" aria-label="Text to find inside files (comma-separated)" placeholder="Find inside files: client name, amount, code…" spellcheck="false">
+      <label class="check"><input id="content-case" type="checkbox"> Match case</label>
+      <button type="submit" id="search-content" class="primary" disabled>Search contents</button>
+    </form>
+
+    <div class="toolbar">
+      <input id="filter" type="search" aria-label="Filter the file list" placeholder="Filter list" spellcheck="false">
+      <span id="count" class="dim"></span>
+      <button type="button" id="open">Open</button>
+      <button type="button" id="reveal">Show in folder</button>
+      <button type="button" id="copy">Copy path</button>
+      <button type="button" id="export-files">Export list…</button>
+    </div>
+
+    <div id="table-wrap">
+      <table>
+        <thead><tr>
+          <th class="pick"><input type="checkbox" id="select-all" aria-label="Select all files"></th>
+          <th class="name"><button type="button" data-sort="name">Name</button></th>
+          <th><button type="button" data-sort="path">Folder</button></th>
+          <th class="date"><button type="button" data-sort="modified">Modified</button></th>
+        </tr></thead>
+        <tbody id="files"></tbody>
+      </table>
+      <p id="empty" class="dim"></p>
+    </div>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <header>
+        <h2 id="results-title"></h2>
+        <button type="button" id="export-matches">Export matches…</button>
+        <button type="button" id="close-results" class="icon" aria-label="Close matches"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      <div id="matches"></div>
+    </section>
+
+    <footer>
+      <p id="status" role="status">Ready</p>
+      <button type="button" id="show-help" class="quiet">Shortcuts (F1)</button>
+    </footer>
+  </main>
+
+  <dialog id="help" closedby="any" aria-labelledby="help-title">
+    <h2 id="help-title">Keyboard shortcuts</h2>
+    <p class="dim">Ctrl on Windows and Linux, ⌘ on macOS.</p>
+    <dl>
+      <dt>Ctrl+Enter</dt><dd>Find files</dd>
+      <dt>Esc</dt><dd>Cancel search, close matches</dd>
+      <dt>Ctrl+A / Ctrl+D</dt><dd>Select all / none</dd>
+      <dt>Ctrl+O</dt><dd>Open selected file</dd>
+      <dt>Ctrl+F</dt><dd>Show in folder</dd>
+      <dt>Ctrl+E</dt><dd>Export file list</dd>
+      <dt>Ctrl+L</dt><dd>Filter the list</dd>
+    </dl>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

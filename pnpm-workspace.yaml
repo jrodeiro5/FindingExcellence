@@ -1,0 +1,4 @@
+# The UI tests use the WebView driver of each system, not these downloads.
+allowBuilds:
+  edgedriver: false
+  geckodriver: false

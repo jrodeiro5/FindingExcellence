@@ -2,34 +2,113 @@ name: Build FindingExcellence
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:   # allows manual trigger from GitHub UI
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: windows-latest
-
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            args: ''
+          - os: windows-latest
+            args: ''
+          - os: macos-latest
+            args: --target universal-apple-darwin
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils webkit2gtk-driver xvfb
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Build executable with PyInstaller
-        run: python -m PyInstaller FindingExcellence.spec --distpath=dist --workpath=build --clean --log-level=WARN
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+          node-version: 24
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
-          name: FindingExcellence-Windows
-          path: dist/FindingExcellence/
-          retention-days: 30
+          toolchain: stable
+          components: clippy, rustfmt
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        working-directory: src-tauri
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets --locked -- -D warnings
+      - name: Engine tests
+        working-directory: src-tauri
+        run: cargo test --locked
+
+      - name: Build app for the UI tests
+        if: runner.os != 'macOS'
+        run: pnpm tauri build --debug --no-bundle
+      - name: Install tauri-driver
+        if: runner.os != 'macOS'
+        run: cargo install tauri-driver --locked
+      - name: UI tests (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a node e2e/run.mjs
+      - name: UI tests (Windows)
+        if: runner.os == 'Windows'
+        run: node e2e/run.mjs
+
+      - name: Build installers
+        run: pnpm tauri build ${{ matrix.args }}
+      # WebDriver has no macOS support; check the app at least starts and stays up.
+      - name: Smoke test (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          src-tauri/target/universal-apple-darwin/release/bundle/macos/FindingExcellence.app/Contents/MacOS/finding-excellence &
+          pid=$!
+          sleep 15
+          kill -0 $pid
+          kill $pid
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && runner.os != 'macOS'
+        with:
+          name: screenshots-${{ runner.os }}
+          path: e2e/screenshots
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: FindingExcellence-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            src-tauri/target/**/release/bundle/**/*.dmg
+            src-tauri/target/**/release/bundle/**/*.exe
+            src-tauri/target/**/release/bundle/**/*.msi
+            src-tauri/target/**/release/bundle/**/*.AppImage
+            src-tauri/target/**/release/bundle/**/*.deb
+            src-tauri/target/**/release/bundle/**/*.rpm
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          pattern: FindingExcellence-*
+          path: assets
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          find assets -type f -print0 | xargs -0 gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --generate-notes
