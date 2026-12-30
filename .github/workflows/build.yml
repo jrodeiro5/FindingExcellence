@@ -65,6 +65,13 @@ jobs:
         run: |
           cargo install --git https://github.com/chippers/msedgedriver-tool --rev 8c4b34f51b45f5cf08013366d703de464ab871d1 --locked
           msedgedriver-tool
+      - name: Launch check (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          $app = Start-Process src-tauri/target/debug/finding-excellence.exe -PassThru
+          Start-Sleep 15
+          if ($app.HasExited) { throw "app exited with code $($app.ExitCode)" }
+          Stop-Process $app
       - name: UI tests (Linux)
         if: runner.os == 'Linux'
         run: xvfb-run -a node e2e/run.mjs

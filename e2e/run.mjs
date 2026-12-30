@@ -101,6 +101,17 @@ try {
   await (await $("#folders li")).waitForExist();
   assert.equal(await (await $("#folders li")).getAttribute("title"), data);
   console.log("UI tests passed");
+} catch (e) {
+  if (browser) {
+    const page = await browser.execute(() => ({
+      status: document.getElementById("status")?.textContent,
+      folders: [...document.querySelectorAll("#folders li")].map((li) => li.title),
+      files: document.querySelectorAll("#files tr").length,
+    }));
+    console.log("page state", JSON.stringify(page), "expected folder", data);
+    await browser.saveScreenshot(join(shots, "failure.png"));
+  }
+  throw e;
 } finally {
   await browser?.deleteSession().catch(() => {});
   driver.kill();
