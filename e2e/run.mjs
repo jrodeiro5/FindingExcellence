@@ -25,6 +25,8 @@ try {
     hostname: "127.0.0.1",
     port: 4444,
     logLevel: "warn",
+    // Several assertions only need the first of many matches.
+    strictSelectors: false,
     capabilities: {
       "tauri:options": {
         application: resolve(here, "../src-tauri/target/debug/finding-excellence" + (windows ? ".exe" : "")),
