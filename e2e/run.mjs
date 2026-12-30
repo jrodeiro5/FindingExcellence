@@ -75,7 +75,7 @@ try {
   const found = await text("#matches");
   for (const expected of ["Sheet1!A1", "Sheet1!D42", "CSV!B2"]) assert.ok(found.includes(expected), expected);
   await browser.saveScreenshot(join(shots, "results.png"));
-  assert.equal(await browser.$("#matches mark").length, 3);
+  assert.equal(await browser.$$("#matches mark").length, 3);
   await click("#select-all");
   assert.ok((await text("#search-content")).includes("2 selected"));
   await click("#close-results");
