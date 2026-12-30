@@ -1,0 +1,30 @@
+[package]
+name = "finding-excellence"
+version = "2.0.0"
+edition = "2021"
+
+[lib]
+name = "finding_excellence_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+calamine = { version = "0.41.0", features = ["dates"] }
+chrono = "0.4.46"
+csv = "1.4.0"
+rayon = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-opener = "2.7.3"
+walkdir = "3.1.1"
+
+[dev-dependencies]
+rust_xlsxwriter = "0.107.0"
+tempfile = "3.27.0"
+
+[profile.release]
+lto = true
+strip = true
